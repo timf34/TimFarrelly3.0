@@ -7,7 +7,7 @@ import MobileNav from '../components/MobileNav.astro';
 
 <Layout title="Tim Farrelly">
 
-  <Header />
+  <Header tagline="Tim Farrelly, Founder & Researcher" />
 
   <!-- Mobile Navigation -->
   <MobileNav currentPage="about" />
@@ -29,38 +29,48 @@ import MobileNav from '../components/MobileNav.astro';
     <article class="col-content">
       <div class="content-inner">
         <p>
-          I'm Tim, a founder and engineer. I want to help AI go well. I'm also very into <a href="/art">art</a>.
+          I'm Tim, an Irish engineer and founder living in London. I want to help AI go well. I'm also very into <a href="/art">art</a>.
+        </p>
+
+        <h2>These days</h2>
+        <p>
+          I'm building <a href="https://www.aiglobalinitiative.org/">AI Global Initiative</a> with my friend Daniel Gerlei.
+          We run AI crisis simulations with some of the world's most senior political and technology leaders.
+          We recently brought two former prime ministers and a bunch of other interesting people to Chatham House
+          to see how they'd respond to a UK-based AI loss-of-control scenario.
+          <a href="https://www.youtube.com/watch?v=XR3lM6oUnjk">We filmed the whole thing.</a>
         </p>
         <p>
-          I co-founded <a href="https://fov.ie/">Field of Vision</a> with my friends Omar and David. We build 
-          haptic devices to transform the way blind fans watch sport (featured in Time Magazine's Best Inventions!). 
-          I built everything software, AI and camera related. Once the company was in a stable place, I stepped back 
-          to focus on AI Safety. 
+          I also do AI psychology research and try to spend as much time on this as I can.
+          I think LLM naturalism is an underrated research direction. I've been very fortunate to be mentored by
+          some brilliant people from the UK AI Security Institute, Google DeepMind and the Centre on Long-Term Risk.
+          Our recent paper on <a href="https://arxiv.org/abs/2609.35356">inoculation prompting</a> was accepted to ICLR.
         </p>
-          
+
+        <h2>Previously</h2>
         <p>
-          Around the same time, I also stepped back from running <a href="https://joinpatch.org">Patch</a>, where 
-          we find and support Ireland's most talented youth. 
-        </p>
-        <p>
-          I also co-founded <a href="https://hackireland.com">Hack Ireland/</a> <a href="https://hackeurope.com">Hack Europe</a>, the country's largest student hackathon, 
-          and am now helping establish it as a sustainable student-led org. I also helped bring an underground 
-          hacker meetup in Dublin to life—if you know you know.
+          I co-founded <a href="https://fov.ie/">Field of Vision</a> with my friends Omar and David.
+          We build haptic devices that allow blind fans to feel what's happening on a football pitch in real time.
+          I built everything software, AI and camera related. We made it into TIME Magazine's Best Inventions!
+          Once the company was in a stable place, I stepped back to focus on AI safety.
         </p>
         <p>
-          These days I spend most of my time thinking about how to help AI go well—it's a hard problem! 
-          Currently, I'm researching strange LLM behaviour and personas, mentored by 
-          <a href="https://x.com/CUdudec">Cozmin Ududec</a> from UK AISI. Previously, I worked on AI safety 
-          research with researchers at Oxford and TCD, focused on cooperative AI. 
-          <a href="https://youtu.be/2S9t_jhZmP8?si=YZxdK6ulQyYTOLIw">See talk here</a>. 
+          I spent some time running <a href="https://joinpatch.org">Patch</a>, where we find and support some of
+          Ireland's most talented young people. I'm very happy that I still get to help out.
+          Few things make me more optimistic about Ireland's future than Patch.
         </p>
-        <b>Contact:</b>
-        <ul>
-            <li><a href="https://github.com/timf34">GitHub</a> (lots of open source tools!)</li>
-            <li><a href="https://www.linkedin.com/in/timfarrelly2000/">LinkedIn</a></li>
-            <li><a href="https://www.instagram.com/tim_farrelly34/">Instagram</a></li>
-            <li><a href="mailto:timf34@gmail.com">timf34@gmail.com</a></li>
-        </ul>
+        <p>
+          I also co-founded <a href="https://hackireland.com">Hack Ireland</a>, now <a href="https://hackeurope.com">Hack Europe</a>,
+          Ireland's largest student hackathon, and helped bring an underground hacker meetup in Dublin to life. If you know you know.
+        </p>
+
+        <h2>Elsewhere</h2>
+        <p>
+          <a href="https://github.com/timf34">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/timfarrelly2000/">LinkedIn</a> ·
+          <a href="https://www.instagram.com/tim_farrelly34/">Instagram</a> ·
+          <a href="mailto:timf34@gmail.com">Email</a>
+        </p>
       </div>
     </article>
 
@@ -200,13 +210,10 @@ import MobileNav from '../components/MobileNav.astro';
     margin: 0 0 1.25rem;
   }
 
-  .content-inner ul {
-    margin: 0 0 1.25rem;
-    padding-left: 1.25rem;
-  }
-
-  .content-inner li {
-    margin-bottom: 0.5rem;
+  .content-inner h2 {
+    margin: 1.75rem 0 0.4rem;
+    font-size: inherit;
+    font-weight: 600;
   }
 
   /* Artwork - column 3, centered */

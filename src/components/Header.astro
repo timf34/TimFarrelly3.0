@@ -1,12 +1,16 @@
 ---
-// Shared Header component
+interface Props {
+  tagline?: string;
+}
+
+const { tagline = "Tim Farrelly, Engineer, Founder" } = Astro.props;
 ---
 
 <header class="header-wrapper">
   <div class="header">
     <img src="/short.jpg" alt="" class="header-img" />
     <div class="header-text">
-      <span class="header-tagline"><b>Tim Farrelly, Engineer, Founder</b></span>
+      <span class="header-tagline"><b>{tagline}</b></span>
       <div class="header-meta">
         <div class="meta-block">
           <span class="meta-value">Dublin → <span id="time">--:--</span></span>
