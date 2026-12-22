@@ -107,23 +107,6 @@ import MobileNav from '../components/MobileNav.astro';
       artwork(canvas);
     }
 
-    // Center artwork vertically relative to text content
-    function centerArtwork() {
-      const artCol = document.querySelector('.col-art');
-      const artFrame = document.querySelector('.art-frame');
-      const contentCol = document.querySelector('.col-content');
-
-      if (artCol && artFrame && contentCol) {
-        const contentHeight = contentCol.offsetHeight;
-        const artworkHeight = artFrame.offsetHeight;
-
-        // Center artwork at the midpoint of the text content
-        const paddingTop = Math.max(0, (contentHeight - artworkHeight) / 2);
-
-        artCol.style.paddingTop = `${paddingTop}px`;
-      }
-    }
-
     // Ensure Sorolla painting peeks into viewport
     function ensureSorollaPeeks() {
       const mainGrid = document.querySelector('.grid') as HTMLElement;
@@ -148,15 +131,8 @@ import MobileNav from '../components/MobileNav.astro';
       }
     }
 
-    // Run after layout settles
-    requestAnimationFrame(() => {
-      centerArtwork();
-      ensureSorollaPeeks();
-    });
-    window.addEventListener('resize', () => {
-      centerArtwork();
-      ensureSorollaPeeks();
-    });
+    requestAnimationFrame(ensureSorollaPeeks);
+    window.addEventListener('resize', ensureSorollaPeeks);
   </script>
 </Layout>
 
@@ -222,13 +198,15 @@ import MobileNav from '../components/MobileNav.astro';
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding-top: 0; /* JS will set this */
-    /* background: rgba(255, 0, 0, 0.1);  Visualisation for debugging */
+    --frame-size: 402px;
+    position: sticky;
+    top: max(0px, (100vh - var(--frame-size)) / 2);
   }
 
   .art-frame {
+    box-sizing: border-box;
     width: 100%;
-    max-width: 400px;
+    max-width: var(--frame-size);
     aspect-ratio: 1 / 1;
     border: 1px solid rgba(14, 32, 47, 0.15);
     background: #e6e1d4;
